@@ -1,0 +1,273 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# The one source of every number both sides of the link share. generate.py
+# writes ipod/protocol/link_protocol.h and raspberry-pi/ipodlink/protocol_ids.py
+# from it. docs: ../specification/PROTOCOL.md
+
+major = 1
+minor = 7
+
+[usb]
+interface_class = 0xff
+interface_subclass = 0x49
+interface_protocol = 1
+serial_suffix = "R"
+request_send = 1      # class OUT, interface 0: one segment of a message
+request_info = 2      # class IN, interface 0: protocol version and inbox size
+request_reset = 3     # class, no data: the host starts afresh
+request_sound = 4     # class IN, interface 0: what became of the sound, 32 bytes
+send_last = 0x8000    # wValue: this segment ends its message
+segment_out = 64      # RV_USB_CONTROL_OUT_BYTES
+packet_in = 64        # interrupt IN packet; byte 0 is its header
+packet_last = 0x80
+header_bytes = 8
+message_max = 1024    # header included
+art_chunk = 960
+page_rows = 12
+sound_back = 4096     # the iPod's sound on its way out over Bluetooth: one bulk block
+sound_back_head = 8   # magic u16, number u16, rate u32; stereo 16-bit frames follow
+sound_back_magic = 0x5069
+
+[messages]            # iPod to Raspberry Pi
+hello = 0x01
+ping = 0x02
+get_status = 0x03
+wifi_power = 0x10
+wifi_scan = 0x11
+wifi_connect = 0x12
+wifi_disconnect = 0x13
+wifi_forget = 0x14
+bt_power = 0x18
+bt_scan = 0x19
+bt_connect = 0x1a
+bt_disconnect = 0x1b
+bt_forget = 0x1c
+bt_confirm = 0x1d
+browse = 0x20
+select = 0x21
+search = 0x22
+action = 0x23
+get_art = 0x24
+server_add = 0x25
+server_pair = 0x26
+transport = 0x30
+seek = 0x31
+set_mode = 0x32
+volume = 0x33
+output = 0x34
+get_now_playing = 0x35
+jack = 0x36            # a plug went into the iPod's own headphone jack, or out
+own_player = 0x37      # a song of the iPod itself plays, or not
+phone = 0x38           # what to do with a call, or Siri
+
+[events]              # Raspberry Pi to iPod
+welcome = 0x81
+result = 0x82
+wifi_state = 0x90      # its last byte: whether a cable brings the network
+wifi_list = 0x91
+bt_state = 0x94
+bt_list = 0x95
+bt_prompt = 0x96
+server_pin = 0x97      # the computer shows a PIN: ask for it
+outputs = 0x99         # where the sound can go
+remote = 0x9a          # a button of headphones at the Raspberry Pi
+phone_state = 0x9b     # the phone that is connected, and its call
+services = 0x98        # what stands under Spotify, Mornye and the open library
+list = 0xa0
+node = 0xa1
+art_begin = 0xa2
+art_data = 0xa3
+now_playing = 0xb0
+progress = 0xb1
+alert = 0xb2
+link_code = 0xb3
+output_state = 0xb4
+list_changed = 0xa4    # the node's rows changed: read them again
+
+[enums.result]
+ok = 0
+failed = 1
+unavailable = 2
+bad_secret = 3
+timeout = 4
+not_found = 5
+busy = 6
+unsupported = 7
+login_required = 8
+offline = 9
+in_the_app = 10       # nothing failed: the listener sets it on a phone
+
+[enums.capability]    # bits of welcome
+wifi = 1
+bluetooth = 2
+audio = 4
+spotify = 8
+mornye = 16
+
+[enums.wifi_status]
+off = 0
+idle = 1
+connecting = 2
+connected = 3
+failed = 4
+missing = 5
+
+[enums.security]
+open = 0
+wep = 1
+wpa = 2
+wpa3 = 3
+enterprise = 4
+
+[enums.item_flag]     # bits of a network or device
+saved = 1
+connected = 2
+
+[enums.bt_class]
+other = 0
+headphones = 1
+speaker = 2
+phone = 3
+computer = 4
+input = 5
+car = 6
+
+[enums.node]          # fixed nodes; the Raspberry Pi hands out the others
+spotify = 1
+mornye = 2
+servers = 3
+queue = 4
+servers_remove = 5    # the servers again, to choose the one that goes
+phone = 6             # Siri, contacts and calls of the phone
+given = 0x100         # the first of the others
+
+[enums.row_kind]
+node = 0              # opens a list
+track = 1             # plays
+action = 2            # runs on the Raspberry Pi and answers with result or node
+header = 3            # does nothing
+search = 4            # opens the keyboard, then sends search
+server = 5            # a server: opens its library
+login = 6             # shows link_code
+add_server = 7        # opens the add-server form
+cover_flow = 8        # opens its node in Cover Flow
+forget = 9            # asks, then sends action remove
+setting = 10          # a value beside a name: Select changes it, and the list says how
+clear = 11            # asks, then sends action remove: all downloads
+
+[enums.row_flag]      # bits
+playing = 1
+unavailable = 2
+offline = 4
+favourite = 8         # a song the listener likes
+removable = 16
+artist = 32           # the list behind it is an artist's
+last_used = 64        # the server that was opened last
+likable = 128         # a song that can be liked and put into a playlist
+
+[enums.look]          # which of Apple's own lists the list behind a row looks like
+lines = 0             # two lines, as Songs
+titles = 1            # one line, as the songs of an album
+covers = 2            # a cover, two lines and an arrow, as Albums
+names = 3             # one line and an arrow, as Artists
+icons = 4             # a small icon, two lines and an arrow, as Playlists
+menu = 5              # names beside a pane, as the Music menu
+songs = 6             # a cover and two lines, and the speaker at the song that plays
+values = 7            # a name and its value, as Settings
+
+[enums.row_mark]      # the two high bits of a row's look, and the last byte of now_playing
+downloadable = 0x40   # a song, an album or a playlist that can be kept on the Raspberry Pi
+downloaded = 0x80     # it is, or it is on its way
+
+[enums.list_flag]     # bits
+cover_flow = 1        # the list suits Cover Flow
+final = 2             # total is exact
+sortable = 4          # action sort answers with the node of its order
+headed = 8            # the first row stands for all the others, as All Songs
+
+[enums.service]
+none = 0
+spotify = 1
+mornye = 2
+
+[enums.item_action]
+play_next = 1
+play_last = 2
+remove = 3
+view_album = 4        # answers with node
+view_artist = 5
+favourite = 6         # likes the song, or no longer
+sort = 7              # about a list and not a row: its number; answers with node
+playlists = 8         # answers with node: the playlists a song can go to
+download = 9          # keeps a song, or those of a list, on the Raspberry Pi
+remove_download = 10
+
+[enums.server_kind]
+subsonic = 0
+webdav = 1
+smb = 2
+link = 3
+
+[enums.prompt]        # what bt_prompt asks about
+bluetooth = 0
+computer = 1
+
+[enums.liking]        # in now_playing
+unknown = 0
+no = 1
+yes = 2
+
+[enums.transport_command]
+toggle = 0
+play = 1
+pause = 2
+next = 3
+previous = 4
+stop = 5
+
+[enums.play_state]
+stopped = 0
+playing = 1
+paused = 2
+buffering = 3
+
+[enums.shuffle]       # the iPod's own settings, in Apple's order
+off = 0
+songs = 1
+albums = 2
+smart = 3             # Spotify's, which a phone may have turned on
+
+[enums.repeat]
+off = 0
+one = 1
+all = 2
+
+[enums.output]        # what the sound goes to; all but the first are at the Raspberry Pi
+ipod = 0
+bluetooth = 1
+usb = 2
+
+[enums.remote]
+toggle = 0
+play = 1
+pause = 2
+next = 3
+previous = 4
+louder = 5
+softer = 6
+
+[enums.call_state]
+none = 0
+incoming = 1
+waiting = 2           # another one, during a call
+outgoing = 3
+active = 4
+siri = 5
+
+[enums.phone_command]
+answer = 0
+hang_up = 1           # also: no, and the end of Siri
+siri = 2
+
+[enums.art_size]
+cover = 1             # 128 x 128, for Apple's Cover Flow and Now Playing
+row = 2               # 55 x 55, for a list of albums; a pixel of nothing ends each row

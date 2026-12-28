@@ -1,0 +1,11 @@
+[Unit]
+Description=Settings from the boot partition
+RequiresMountsFor=/boot/firmware
+Before=NetworkManager.service avahi-daemon.service bluetooth.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/ipod-boot
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: GPL-3.0-only
+[Unit]
+Description=iPod Smart System
+After=pipewire.service wireplumber.service
+Wants=pipewire.service wireplumber.service
+
+[Service]
+ExecStart=/usr/bin/python3 -m ipodlink $IPODLINK_OPTIONS
+# IPODLINK_OPTIONS=-v in this file logs every request.
+EnvironmentFile=-/etc/default/ipodlink
+Environment=PYTHONPATH=/opt/ipodlink PYTHONUNBUFFERED=1
+# Pictures are scaled on threads; each would keep memory of its own for good.
+Environment=MALLOC_ARENA_MAX=2 MALLOC_TRIM_THRESHOLD_=131072
+StateDirectory=ipodlink
+StateDirectoryMode=0700
+CacheDirectory=ipodlink
+RuntimeDirectory=ipodlink
+Restart=always
+RestartSec=2
+NoNewPrivileges=yes
+LockPersonality=yes
+RestrictRealtime=yes
+
+[Install]
+WantedBy=default.target

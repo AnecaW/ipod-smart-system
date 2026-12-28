@@ -1,0 +1,13 @@
+# What the image is for, by name; all the rest goes unless one of these needs it.
+# The system
+init systemd-sysv systemd-timesyncd systemd-zram-generator udev dbus dbus-user-session libpam-systemd polkitd
+sudo kmod procps psmisc passwd login e2fsprogs dosfstools parted fdisk apt tzdata ca-certificates
+debian-archive-keyring raspberrypi-archive-keyring
+# The boards
+linux-image-rpi-v8 linux-image-rpi-2712 raspi-firmware initramfs-tools busybox raspberrypi-sys-mods raspi-utils
+rpi-swap rpi-loop-utils firmware-brcm80211 firmware-realtek bluez-firmware
+# The network, and a way in to look what is wrong
+network-manager wpasupplicant wireless-regdb iw rfkill iproute2 iputils-ping ethtool avahi-daemon libnss-mdns
+openssh-server curl
+# To look what is wrong
+htop strace usbutils alsa-utils nano less file

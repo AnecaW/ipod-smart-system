@@ -1,0 +1,44 @@
+[package]
+copyright = ["2026 iPod Smart System contributors"]
+
+[[part]]
+name = "RepriseOS core"
+by = "lgreitis and RepriseOS contributors"
+source = "github.com/RepriseOS/repriseos, payload/rvx: usb.c, accessory_usb.c, usb_function.c, irq.c, pcm.c"
+used_for = "USB and sound where the core has no API for them yet (port_own*.c), changed in December 2026"
+license = "GPL-3.0-only"
+copyright = ["lgreitis and RepriseOS contributors"]
+
+[[part]]
+name = "Extended USB"
+by = "the author of Extended USB"
+source = "Extended_USB, host.c"
+used_for = "how Apple's player can be answered for (apple_player.c), written anew"
+license = "GPL-3.0-only"
+copyright = ["2026 the Extended USB author"]
+
+[[part]]
+name = "Cupertino Icons"
+by = "Vladimir Kharlampidi"
+source = "github.com/flutter/packages, CupertinoIcons.ttf"
+used_for = "the settings and menu pictures"
+license = "MIT"
+copyright = ["2016 Vladimir Kharlampidi"]
+license_file = "assets/LICENSE.cupertino-icons"
+
+[[part]]
+name = "Mornye icon"
+by = "zarzet"
+source = "github.com/mornyeapp/Mornye, icon.png"
+used_for = "the Mornye picture on the main menu"
+license = "LGPL-3.0-only"
+copyright = ["2026 zarzet"]
+
+[[part]]
+name = "Spotify icon"
+by = "Spotify AB"
+source = "developer.spotify.com/documentation/design, 2024-spotify-logo-icon.zip"
+used_for = "the Spotify pictures, under Spotify's design guidelines; not free software"
+license = "LicenseRef-Spotify-Design-Guidelines"
+copyright = ["Spotify AB"]
+license_file = "assets/spotify/README.md"

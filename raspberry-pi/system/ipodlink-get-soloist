@@ -1,0 +1,20 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-3.0-only
+# Installs Spotify Soloist, Spotify's own headless player, from Spotify's
+# download address. It is Spotify's software under Spotify's terms, for
+# personal use with Premium, and may not be passed on: that is why this
+# project does not contain it. Builds end after 90 days; run this again.
+set -eu
+[ "$(id -u)" = 0 ] || exec sudo "$0" "$@"
+case "$(uname -m)" in
+    aarch64) archive=soloist_release_arm64.tar.gz ;;
+    x86_64) archive=soloist_release_x86_64.tar.gz ;;
+    *) echo "Soloist has no build used here for $(uname -m)" >&2; exit 1 ;;
+esac
+work=$(mktemp -d); trap 'rm -rf "$work"' EXIT
+curl --fail --location -o "$work/soloist.tar.gz" "https://soloist-builds.spotifycdn.com/$archive"
+tar -xzf "$work/soloist.tar.gz" -C "$work"
+install -m 755 "$(find "$work" -name soloist -type f | head -1)" /usr/local/bin/soloist
+soloist --version
+systemctl --user -M ipodlink@ restart ipodlink || true
+echo "Now open Spotify on the iPod and choose Play on This iPod."

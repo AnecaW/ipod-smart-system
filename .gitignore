@@ -1,0 +1,19 @@
+# fetched and made
+/upstream/
+/dist/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# never: firmware, keys, what a device keeps
+*.ipsw
+*.img
+*.img.xz
+*.mse
+firmware*.bin
+id_*
+*.pem
+*.key
+settings.json
+/raspberry-pi/state/

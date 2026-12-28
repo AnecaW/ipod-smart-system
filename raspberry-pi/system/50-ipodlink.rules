@@ -1,0 +1,6 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// The service joins networks for the listener, who has only the iPod.
+polkit.addRule(function(action, subject) {
+    if (subject.user == "ipodlink" && action.id.indexOf("org.freedesktop.NetworkManager.") == 0)
+        return polkit.Result.YES;
+});

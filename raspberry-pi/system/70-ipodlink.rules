@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# The iPod Classic belongs to the service: its messages through usbfs and its
+# sound card. Every account that logs in, over SSH as well, gets a PipeWire of
+# its own, which would take the sound card for itself if it could open it.
+SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="05ac", ATTR{idProduct}=="1261", GROUP="ipodlink", MODE="0660"
+SUBSYSTEM=="sound", KERNEL=="pcmC*|controlC*", ATTRS{idVendor}=="05ac", ATTRS{idProduct}=="1261", GROUP="ipodlink", MODE="0660", TAG-="uaccess"
+# As a disk it is ejected, once the service runs.
+SUBSYSTEM=="block", KERNEL=="sd*", ATTRS{idVendor}=="05ac", ATTRS{idProduct}=="1261", GROUP="ipodlink", MODE="0660", ENV{UDISKS_IGNORE}="1"
+# The switch of the radios, for turning on one that something had blocked.
+SUBSYSTEM=="misc", KERNEL=="rfkill", GROUP="ipodlink", MODE="0664"
+# The buttons on headphones: beside a sound card on USB, and those of BlueZ.
+# With := as Raspberry Pi OS gives every input device to its own group later on.
+SUBSYSTEM=="input", KERNEL=="event*", ENV{ID_USB_INTERFACES}=="*:0101*", GROUP:="ipodlink", MODE:="0660"
+SUBSYSTEM=="input", KERNEL=="event*", ATTRS{name}=="*(AVRCP)", GROUP:="ipodlink", MODE:="0660"

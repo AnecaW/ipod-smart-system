@@ -1,0 +1,76 @@
+id = "wireless"
+name = "Wireless"
+description = "Adds Wi-Fi, Bluetooth, Spotify, Mornye and your phone's calls to the iPod through a Raspberry Pi on its USB port."
+version = "1.0.0"
+author = "iPod Smart System contributors"
+license = "GPL-3.0-only"
+# Where listeners report problems; the crash screen shows it.
+repository = "https://github.com/AnecaW/ipod-smart-system"
+api = "2.21"
+category = "system"
+stability = "stable"
+
+[[module]]
+name = "main"
+trigger = "always"
+
+# The pictures stay in memory, 15 KB as they are stored: a menu row does not wake the disk.
+[[asset]]
+name = "settings-wireless"
+file = "assets/settings-wireless.png"
+kind = "icon"
+preload = "always"
+
+[[asset]]
+name = "settings-bluetooth"
+file = "assets/settings-bluetooth.png"
+kind = "icon"
+preload = "always"
+
+[[asset]]
+name = "settings-services"
+file = "assets/settings-services.png"
+kind = "icon"
+preload = "always"
+
+[[asset]]
+name = "settings-spotify"
+file = "assets/settings-spotify.png"
+kind = "icon"
+preload = "always"
+
+[[asset]]
+name = "settings-mornye"
+file = "assets/settings-mornye.png"
+kind = "icon"
+preload = "always"
+
+[[asset]]
+name = "settings-module"
+file = "assets/settings-module.png"
+kind = "icon"
+preload = "always"
+
+[[asset]]
+name = "settings-phone"
+file = "assets/settings-phone.png"
+kind = "icon"
+preload = "always"
+
+[[asset]]
+name = "menu-spotify"
+file = "assets/menu-spotify.png"
+kind = "picture"
+preload = "always"
+
+[[asset]]
+name = "menu-phone"
+file = "assets/menu-phone.png"
+kind = "picture"
+preload = "always"
+
+[[asset]]
+name = "menu-mornye"
+file = "assets/menu-mornye.png"
+kind = "picture"
+preload = "always"

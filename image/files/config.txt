@@ -1,0 +1,36 @@
+# iPod Smart System: one image for every 64-bit Raspberry Pi and Compute
+# Module. The firmware takes the lines under [all] and those of its own board.
+# documentation/HARDWARE.md says what was tried on which.
+
+arm_64bit=1
+auto_initramfs=1
+arm_boost=1
+
+# There is no screen, camera or sound on the board itself: what is off takes no
+# memory and no current. A monitor still shows the boot, by the firmware alone.
+dtparam=audio=off
+camera_auto_detect=0
+display_auto_detect=0
+disable_splash=1
+disable_overscan=1
+boot_delay=0
+initial_turbo=30
+gpu_mem=16
+
+# Boards with one USB port for everything: it has to be the host, for the iPod.
+[pi02]
+dtoverlay=dwc2,dr_mode=host
+[cm0]
+dtoverlay=dwc2,dr_mode=host
+
+[cm4]
+# Its USB 2.0 port on the faster controller, as host.
+otg_mode=1
+
+[cm5]
+dtoverlay=dwc2,dr_mode=host
+
+[pi5]
+dtoverlay=nospi10
+
+[all]

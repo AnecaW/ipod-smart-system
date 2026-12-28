@@ -1,0 +1,48 @@
+iPod Smart System
+Copyright 2026 iPod Smart System contributors
+
+SPDX-License-Identifier: GPL-3.0-only
+
+The project is licensed under the GNU General Public License, version 3 only,
+but for the parts named below; COPYING holds the text. RepriseOS requires it
+for extensions: every one links the RVX SDK's rv_libc.c and rv_canvas.c.
+
+It builds on these works, which keep their own licences:
+
+- RepriseOS, its RVX SDK and extensions, by lgreitis and the RepriseOS
+  contributors (GPL-3.0-only): the SDK the extension is built with; the USB
+  Audio 2.0 descriptors follow its USB Audio In; ipod/extensions/wireless/
+  port_own.c, port_own_function.c and port_own_sound.c are the core's
+  payload/rvx/usb.c, accessory_usb.c, usb_function.c, irq.c and pcm.c, changed
+  in December 2026 as port_own.h says; the simulator's USB rules follow
+  payload/rvx/usb_function.c; scripts/make_icons.py follows
+  extensions/shared/settings_icon.py. The names of Apple's functions in
+  apple.h are those of github.com/RepriseOS/reversing.
+- Extended USB (GPL-3.0-only): its host.c found how Apple's player can be
+  answered for; apple_player.c does it anew.
+- qemu-ipod-classic (github.com/davidmonterocrespo24), built on QEMU-iOS and
+  QEMU (GPL-2.0): the machine the emulator runs on. It is not in here. The USB
+  controller for it in ipod/emulator/qemu is GPL-2.0-or-later, as QEMU asks.
+- Mornye by zarzet (LGPL-3.0-only): raspberry-pi/ipodlink/mornye speaks to
+  servers the way its app does; mornye/link.py is a Python reading of
+  rust_backend/crates/link/src/pake.rs. ipod/extensions/wireless/assets/
+  menu-mornye.png is its icon.
+- Spotify's icon is Spotify AB's and used under its design guidelines
+  (ipod/extensions/wireless/assets/spotify). It is not covered by the GPL.
+- Cupertino Icons by Vladimir Kharlampidi (MIT): the glyphs of the Settings
+  icons.
+
+Spotify Soloist is not part of this project and is not distributed with it.
+Apple, iPod, Spotify and Mornye are names of their owners; this project is
+connected to none of them. It contains no Apple firmware, fonts or artwork.
+The pictures in documentation/screenshots show Apple's software at work.
+
+The image for the card is Raspberry Pi OS Lite with packages of Debian and of
+Raspberry Pi, unchanged and under their own licences, which stand in
+/usr/share/doc on it; the list comes with the release (packages.txt). Their
+sources are at deb.debian.org and archive.raspberrypi.com. The licences of the
+firmware of Raspberry Pi and of the radios allow passing it on with their boards.
+
+Lock Screen (ipod/extensions/lock-screen)
+  Copyright (C) 2026 Dr.RetroMod, github.com/DrRetroMod/lock-screen, GPL-3.0-only.
+  A changed copy of version 1.2.0; its README says what was changed.

@@ -1,0 +1,12 @@
+# Settings of this image, read at every start. A line that begins with # does
+# nothing. All else is set on the iPod itself: Settings > Wireless.
+
+# The country the radio is in, as two capitals. Without it Wi-Fi keeps to what
+# is allowed everywhere, which leaves out some channels.
+#country=BE
+
+# The name on the network, and in the lists of Bluetooth.
+#hostname=ipod
+
+# To look what is wrong, put a public SSH key beside this file, as ssh-key.txt.
+# While it is there: ssh ipod@ipod.local
