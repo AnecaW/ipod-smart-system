@@ -62,8 +62,10 @@ const void *player_cover(void)
 
 static void want_cover(void)
 {
-    if (state.now.art && !player_cover())
-        art_want(covers + !shown, state.now.art);
+    if (!state.now.art || player_cover())
+        return;
+    art_want(covers + !shown, state.now.art);
+    player_cover_came(); /* the song before the last one may have left it there */
 }
 
 const char *player_source(void)

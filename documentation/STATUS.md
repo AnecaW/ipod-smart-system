@@ -14,12 +14,12 @@ Three levels, never mixed:
 | Installer on Raspberry Pi OS (Debian 13) | virtual Pi | | 1.0.0 |
 | Loading in RepriseOS beside 43 other extensions | | yes | 1.0.0 |
 | The link: Automatic, Always On, disk and back, a Raspberry Pi that restarts | PC, virtual Pi | yes | 1.0.0 |
-| **One Now Playing** for the iPod, Spotify and Mornye, by every way in | PC | 40 changes | 1.0.0, iPod and Spotify |
+| **One Now Playing** for the iPod, Spotify and Mornye, by every way in | PC | 40 changes | 1.0.0, all three |
 | Music Recap, Playback Queue and others starting a song after a stream | | yes | 1.0.0 |
 | **Spotify**: lists, covers, sound up to Lossless, likes, shuffle, repeat | PC, stand-ins | lists | 1.0.0, liking not |
 | Spotify lets go when another source starts; pause keeps the session | PC, a stand-in | | 1.0.0 |
 | *Get Spotify's Player* | PC, a stand-in | | fetched and started, as a command |
-| **Mornye** and OpenSubsonic: library, Cover Flow, search, playlists, history | PC, virtual Pi | yes | 0.6.1, 7409 songs |
+| **Mornye** and OpenSubsonic: library, Cover Flow, search, playlists, history | PC, virtual Pi | yes | 1.0.0, 7409 songs; Cover Flow and search 0.6.1 |
 | Mornye Link: finding, by address, allowed or PIN | PC, Mornye's own server code | yes | 0.4 |
 | Downloads from a server | PC | | 0.7.0 |
 | Windows share, WebDAV | virtual Pi, PC | | - |

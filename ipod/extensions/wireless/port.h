@@ -53,6 +53,7 @@ int own_submit(struct rv_usb_transfer *transfer);
 int own_sound_open(const struct rv_pcm_source *source);
 void own_sound_close(void);
 void own_sound_rate(uint32_t rate);
+int own_sound_waits(void);
 int own_sound_send(port_taker taker);
 void own_unload(void);
 

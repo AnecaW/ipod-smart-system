@@ -271,7 +271,9 @@ static void turn_around(void)
     arm();
 }
 
-/* A packet that finds no room in the ring is dropped whole. */
+/* A packet that finds no room in the ring is dropped whole. While the output
+ * has not begun, which takes it up to half a second after a song of the iPod,
+ * the oldest frames make room: the song then starts late but has no hole. */
 static void take_packet(uint32_t bytes)
 {
     const struct rv_usb_function *f = function;
@@ -282,10 +284,14 @@ static void take_packet(uint32_t bytes)
     invalidate(frames, bytes);
     sound_report.packets++;
     sound_report.frames += bytes / 4;
-    if (rv_pcm_ring_level(ring) + bytes / 4 <= ring->size)
-        rv_pcm_ring_write(ring, frames, bytes / 4);
-    else
-        sound_report.dropped++;
+    if (rv_pcm_ring_level(ring) + bytes / 4 > ring->size) {
+        if (!own_sound_waits()) {
+            sound_report.dropped++;
+            return;
+        }
+        ring->tail = ring->head + bytes / 4 - ring->size;
+    }
+    rv_pcm_ring_write(ring, frames, bytes / 4);
 }
 
 static void (*volatile apples_handler)(void);

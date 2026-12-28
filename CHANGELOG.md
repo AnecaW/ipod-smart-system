@@ -24,6 +24,8 @@ The first release for others.
 
 - **The iPod restarted itself** when Music Recap, Playback Queue or iAP2 started a song after Spotify or Mornye had played and nothing of the iPod's own yet.
 - **The iPod stayed a charging disk** when the Raspberry Pi restarted at the wrong moment, until the cable was pulled.
+- **A cover stayed away** when the song before the last one had the same: back to an album after another, or after Spotify.
+- The first second of a stream had a hole of up to 0.4 s when a song of the iPod had just played.
 - Wi-Fi was missing when NetworkManager came later than the service, or restarted.
 - The speaker sign stood beside a song of Spotify's while the iPod played one of its own.
 - A sound card without its plug was asked for sound dozens of times a second.

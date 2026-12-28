@@ -5,7 +5,7 @@
 That is Apple's disk mode: a computer has the iPod's disk. Eject the iPod on the computer, or pull the cable; a few seconds later the menus are back. If they do not come, hold Menu and the center button until the Apple logo appears.
 
 - **With a Raspberry Pi, or with *Always On*:** replace version 0.2.0 of `wireless.rvx` by 0.2.1 or newer. The old one needed places in RepriseOS that all extensions share, and beside others, such as Folder Sync and Skip, it could not hold the cable. It could also keep Folder Sync from starting.
-- **After the Raspberry Pi restarted, with *Automatic*:** the service takes the iPod back by itself, within a minute of its start. That needs 0.5.0 on both sides. With an older one: pull the cable and put it back.
+- **After the Raspberry Pi restarted, with *Automatic*:** the service takes the iPod back by itself, within a minute of its start. That needs 0.5.0 on both sides, and 1.0.0 when it restarted twice in a row. With an older one: pull the cable and put it back.
 - **With a Mac or PC and *Automatic*:** this is meant. A computer that does not speak within 8 seconds gets the disk.
 - **With *Off*:** always.
 
@@ -122,7 +122,7 @@ A device must be in pairing mode to appear. If pairing keeps failing, choose *Fo
 | This account may not use your Spotify app | sign in as the owner of the app, or add the account under *User Management* in the dashboard |
 | Spotify Premium is needed | the owner of the app needs it too, since 2026 |
 | Get Spotify's Player | choose it: the player is not there, or too old. It could not be downloaded: no network, or Spotify has no build for this board (it has one for 64-bit) |
-| Spotify's limit for personal apps is reached | it asks to wait, for hours at times. Lists that were open before still open, and songs in them play |
+| Spotify's limit for personal apps is reached | Spotify asks to wait as long as it says there, nine hours at times. It counts each kind of list for itself: others may still open. Lists that were open before open as they were, and songs in them play |
 | Choose Play on iPod first | Spotify's own player has no key yet: INSTALL.md, Spotify, steps 3 to 5 |
 | The phone does not list *iPod* as a device | same network, no VPN on the phone. Close and open the Spotify app. Still not: *Play on iPod* again and give the key anew, as Soloist only finds out about a wrong one when it is chosen |
 | The sound stays on High | Spotify keeps the quality for each device. In its app: the list of devices, *iPod*, the quality |

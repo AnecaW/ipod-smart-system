@@ -307,6 +307,12 @@ void own_sound_close(void)
         AudioMixer_SetOutputRate(output.mixer, &rate);
 }
 
+/* Whether the ring still fills up; asked in the interrupt handler. */
+int own_sound_waits(void)
+{
+    return !output.source || output.filling;
+}
+
 void own_sound_rate(uint32_t rate)
 {
     output.rate = rate;

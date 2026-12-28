@@ -759,6 +759,25 @@ def test_now_playing_is_told_of_the_song(ipod, pair, playing):
         ipods_song(ipod, 0)
 
 
+def test_a_cover_comes_back(ipod, playing):
+    """Two are kept. The one not shown may be the one a song wants."""
+    def cover_of(album):
+        if ipod.screen != "now":
+            ipod.choose(f"Album {album}")
+            ipod.wait(lambda: ipod.screen == "titles" and ipod.count == 4, 10, "the album")
+            ipod.choose(f"Song 1 of {album}")
+        ipod.wait(lambda: ipod.now.title == f"Song 1 of {album}" and ipod.cover(), 10, f"the cover of {album}")
+        picture = ipod.cover().tobytes()
+        ipod.key(MENU)
+        ipod.key(MENU)
+        return picture
+
+    first, second = cover_of("0002"), cover_of("0003")
+    assert first != second
+    assert cover_of("0002") == first
+    assert cover_of("0003") == second
+
+
 def test_the_wheel_moves_the_song_and_shuffles(ipod, pair, playing):
     ipod.wait(lambda: ipod.now.playing and ipod.now.length == 8000, 15, "the song")
     ipod.key(CENTER)

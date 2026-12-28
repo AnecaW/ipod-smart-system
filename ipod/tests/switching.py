@@ -7,9 +7,12 @@ looks each time whether Now Playing shows the one that plays:
 
 A source is the way to a song from the main menu, "_" for a space, "#2" for the
 second row of a list without a name to go by. --stay=600 lets every song play
-on for ten minutes and looks once more: Spotify counts how often it is asked. TEXT is what Now Playing shows for
-every song of that source and for none of the others. The iPod needs USB Debug. Runs as
-root beside ipod_remote.py; a rehearsal can hand over a socket with --thumb."""
+on for ten minutes and looks once more: Spotify counts how often it is asked.
+--do=pause does the same thing in every round instead of one by chance. TEXT is
+what Now Playing shows for every song of that source and for none of the others.
+A reading without a word leaves a picture, empty-N.png. The iPod needs USB Debug.
+Runs as root beside ipod_remote.py; a rehearsal can hand over a socket with
+--thumb."""
 
 import random
 import sys
@@ -20,8 +23,9 @@ sys.path[:0] = [str(Path(__file__).resolve().parents[2] / "scripts"), str(Path(_
 
 
 def playing(ipod):
-    """The texts of Now Playing: title, artist, album and what is under them."""
-    for _ in range(3):
+    """The texts of Now Playing: title, artist, album and what is under them. A
+    redraw of the bar alone brings none of them."""
+    for _ in range(10):
         texts = [text for top, left, _, text in ipod.text() if top > 15 and left >= 150]
         if texts:
             return texts
@@ -47,7 +51,7 @@ def go(ipod, way):
             time.sleep(1)
 
 
-def soak(ipod, rounds, sources, say=print, seed=1, stay=0):
+def soak(ipod, rounds, sources, say=print, seed=1, stay=0, only=None):
     chance = random.Random(seed)
     names, bad, last = list(sources), 0, None
     for count in range(1, rounds + 1):
@@ -57,7 +61,7 @@ def soak(ipod, rounds, sources, say=print, seed=1, stay=0):
         go(ipod, sources[source])
         time.sleep(4)
         shown = playing(ipod)
-        did = chance.choice(["nothing", "pause", "next", "leave"])
+        did = only or chance.choice(["nothing", "pause", "next", "leave"])
         if did == "pause":
             ipod.press("play")
             time.sleep(1)
@@ -81,6 +85,10 @@ def soak(ipod, rounds, sources, say=print, seed=1, stay=0):
             time.sleep(2)
             seen.append(playing(ipod))
             again = seen[-1]
+        if not all(seen):
+            ipod.picture().save(f"empty-{count}.png")
+            later = playing(ipod)
+            say(f"    nothing to read; then {later}", flush=True)
         right = all(any(sign.replace("_", " ") in text for text in texts) for texts in seen)
         bad += not right
         say(f"{count:3} {name:8} {did:8} {'ok ' if right else 'BAD'} {shown[:2]} -> {again}", flush=True)
@@ -91,6 +99,7 @@ def soak(ipod, rounds, sources, say=print, seed=1, stay=0):
 if __name__ == "__main__":
     from ipod_remote import Ipod
 
-    given = [part for part in sys.argv[1:] if not part.startswith("--stay=")]
-    dwell = max([int(part[7:]) for part in sys.argv[1:] if part.startswith("--stay=")], default=0)
-    sys.exit(soak(Ipod(), int(given[0]), dict(part.split("=", 1) for part in given[1:]), stay=dwell) > 0)
+    given = [part for part in sys.argv[1:] if not part.startswith("--")]
+    options = dict(part[2:].split("=", 1) for part in sys.argv[1:] if part.startswith("--"))
+    sys.exit(soak(Ipod(), int(given[0]), dict(part.split("=", 1) for part in given[1:]),
+                  stay=int(options.get("stay", 0)), only=options.get("do")) > 0)

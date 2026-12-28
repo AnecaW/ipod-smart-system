@@ -25,7 +25,18 @@ In the image the processor was at its lowest clock (600 MHz) for 84 % of the tim
 
 ## A long run on the real pair
 
-SOAK_PERFORMANCE
+| | |
+|---|---|
+| Two hours, then 1 hour 40, changing between the iPod and Spotify every eight minutes | 38 songs of Spotify began |
+| The service's memory | 56.4 MB at the start, 58.0 MB at the end |
+| Spotify's player beside it | 72 to 78 MB; for Mornye instead mpv, 125 MB |
+| Everything else of the service's account | 42 MB |
+| The service with a Mornye library of 7409 songs open | 89 to 91 MB |
+| Processor while Spotify Lossless plays | load 0.00 to 0.13, of 4 |
+| Temperature | 32 to 36 °C |
+| Choosing a song | six seconds after the choice Now Playing stood at 0:05, with Spotify and with Mornye: about a second to begin, once their players run |
+
+By the iPod's own count 4000 packets of sound came in every 4 s, one each millisecond, and none was lost in the last 35 starts.
 
 ## The parts, on the virtual Raspberry Pi
 
